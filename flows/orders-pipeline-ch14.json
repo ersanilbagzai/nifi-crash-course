@@ -147,7 +147,7 @@
         },
         "properties": {
           "normal": "SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) <= #{high_value_threshold}",
-          "Include Zero Record FlowFiles": "true",
+          "Include Zero Record FlowFiles": "false",
           "high_value": "SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) > #{high_value_threshold}",
           "Default Decimal Scale": "0",
           "Record Writer": "ff67f622-91d8-3c75-8a63-7a430becbaad",

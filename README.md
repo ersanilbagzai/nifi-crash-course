@@ -67,7 +67,7 @@ ls -R data/out
 |---|---|---|
 | GetFile | Pick up CSV | Input Directory `#{input_dir}`, File Filter `.*\.csv`, Polling Interval `5 sec`, Run Schedule `5 sec` |
 | UpdateAttribute | Tag source | `source.system` = `shop-exports`, `ingested.at` = `${now():format('yyyy-MM-dd HH:mm:ss')}`, `filename` = `${filename:substringBeforeLast('.')}.json` |
-| QueryRecord | Split by value | Record Reader: CSVReader, Record Writer: JsonRecordSetWriter (enable both), `high_value` = `SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) > #{high_value_threshold}`, `normal` = `SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) <= #{high_value_threshold}`, auto-terminate `original` |
+| QueryRecord | Split by value | Record Reader: CSVReader, Record Writer: JsonRecordSetWriter (enable both), `high_value` = `SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) > #{high_value_threshold}`, `normal` = `SELECT * FROM FLOWFILE WHERE CAST(amount AS DOUBLE) <= #{high_value_threshold}`, Include Zero Record FlowFiles `false`, auto-terminate `original` |
 | PutFile ×3 | Write high_value / normal / errors | Directory `#{output_dir}/high_value` (`/normal`, `/errors`), Conflict Resolution `replace` |
 
 Connections: `success` → Tag source → Split by value; `high_value`, `normal` and `failure` to the three PutFiles; both main PutFiles' `failure` → Write errors. Auto-terminate every other relationship.
