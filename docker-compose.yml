@@ -1,0 +1,14 @@
+# Apache NiFi Crash Course - local NiFi 2.13.0
+# Start:  docker compose up -d      Open: https://localhost:8443/nifi
+# Stop:   docker compose stop       (down deletes the container and your flow - download the flow definition first)
+services:
+  nifi:
+    image: apache/nifi:2.13.0
+    container_name: nifi
+    ports:
+      - "8443:8443"          # keep host and container port the same
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: admin
+      SINGLE_USER_CREDENTIALS_PASSWORD: nifiCrashCourse2026   # demo value, 12+ characters or NiFi makes random ones
+    volumes:
+      - ./data:/opt/nifi/data
